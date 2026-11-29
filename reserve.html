@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="空き日程の確認とお申し込み">
+<title>予約｜Sérelle（仮）</title>
+<script>document.documentElement.className='js'</script>
+<style>
+:root{--base:#f6f2ec;--paper:#fdfbf8;--main:#b7a093;--tint:#ece3da;--ink:#342d29;--sub:#665b54;
+--cta:#7e4a3c;--cta-d:#663a2f;--line:#d8cbc0;
+--latin:"Didot","Bodoni 72","Cormorant Garamond",Georgia,serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Yu Gothic","Hiragino Sans","Noto Sans JP",sans-serif;font-weight:500;color:var(--ink);
+background:var(--base);font-size:16px;line-height:1.7;letter-spacing:.03em;overflow-wrap:anywhere}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cta);outline-offset:3px}
+ul,ol{list-style:none}
+svg{display:block;width:100%;height:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.ph{display:inline-block}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:var(--paper);padding:12px;z-index:20}
+
+.trial{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:6px 12px;line-height:1.5}
+header{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:8px;min-height:64px;max-width:1200px;margin:0 auto;padding:0 16px}
+.logo{display:flex;flex-direction:column;justify-content:center;min-height:48px;text-decoration:none;margin-right:auto;line-height:1.2}
+.logo b{font-family:var(--latin);font-weight:400;font-size:24px;letter-spacing:.2em;text-transform:uppercase}
+.logo small{font-size:10px;color:var(--sub);letter-spacing:.14em}
+nav{display:none}
+.js nav.open,html:not(.js) nav{display:block;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line)}
+html:not(.js) nav{position:static;order:5;flex-basis:100%}
+html:not(.js) .bar{flex-wrap:wrap}
+html:not(.js) .toggle{display:none}
+nav a{display:flex;align-items:center;min-height:52px;padding:0 24px;text-decoration:none;border-top:1px solid var(--tint);font-size:15px}
+nav a[aria-current="page"]{color:var(--cta);font-weight:700}
+.toggle{min-width:48px;min-height:44px;background:none;border:1px solid var(--line);font:inherit;font-size:12px;color:var(--ink);cursor:pointer;padding:0 10px}
+.head-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--cta);color:#fff;text-decoration:none;font-size:14px;font-weight:700}
+.head-cta:hover{background:var(--cta-d)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 32px;background:var(--cta);color:#fff;
+text-decoration:none;font:inherit;font-weight:700;border:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--cta-d)}
+.btn::after{content:"";width:20px;height:6px;border-bottom:1px solid currentColor;border-right:1px solid currentColor;transform:skewX(45deg) translateY(-3px)}
+.more{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--ink);text-decoration:none;font-size:15px}
+.more:hover{color:var(--cta);border-color:var(--cta)}
+
+h1,h2,h3{font-weight:700;line-height:1.5;letter-spacing:.06em}
+h2{font-size:25px}
+h3{font-size:20px}
+.kicker{display:flex;align-items:center;gap:12px;font-family:var(--latin);font-size:13px;letter-spacing:.24em;color:var(--sub);margin-bottom:16px;text-transform:uppercase}
+.kicker::before{content:"";width:32px;height:1px;background:var(--main)}
+.lead{max-width:34em;color:var(--sub);margin-top:16px}
+section{padding:64px 0}
+.paper{background:var(--paper)}
+.tint{background:var(--tint)}
+
+.photo{position:relative;overflow:hidden;background:var(--tint)}
+.photo figcaption{position:absolute;left:0;bottom:0;background:rgba(253,251,248,.92);font-size:11px;color:var(--sub);padding:4px 12px;letter-spacing:.08em}
+
+.hero{padding:0 0 56px}
+.hero .photo{aspect-ratio:4/3}
+.hero-text{padding:24px 24px 0}
+.hero h1{font-size:32px;line-height:1.55}
+.hero .lead{margin-bottom:32px}
+.hero .btn{width:100%}
+
+.worry{display:grid;gap:32px}
+.worry li{display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.worry li>span{font-family:var(--latin);color:var(--cta);font-size:20px;flex:none;min-width:1.6em}
+.worry ul li:first-child{border-top:1px solid var(--line)}
+
+.menu-row{display:grid;gap:24px;margin-top:56px}
+.menu-row .photo{aspect-ratio:5/4}
+.num{font-family:var(--latin);font-size:48px;line-height:1;color:var(--main);display:block;margin-bottom:8px}
+.menu-row p{max-width:30em;margin:12px 0 20px;color:var(--sub)}
+
+.reason{margin-top:32px;border-top:1px solid var(--ink)}
+.reason li{padding:28px 0;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.reason p{color:var(--sub);max-width:34em}
+
+.steps{margin-top:32px;counter-reset:s;display:grid}
+.steps li{counter-increment:s;position:relative;padding:0 0 32px 56px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border:1px solid var(--cta);color:var(--cta);
+border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--latin)}
+.steps li::after{content:"";position:absolute;left:18px;top:40px;bottom:4px;width:1px;background:var(--main)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:18px;line-height:2}
+.steps p{color:var(--sub);max-width:30em}
+
+.split{display:grid;gap:32px;align-items:center}
+.split .photo{aspect-ratio:4/5;border-radius:999px 999px 0 0;max-width:360px;width:100%;margin:0 auto}
+
+.faq{margin-top:32px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:12px 0;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--latin);font-size:25px;color:var(--cta)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 24px;color:var(--sub);max-width:36em}
+
+.closing{text-align:left}
+.closing .btn{margin-top:32px;width:100%}
+
+.page-head{padding:48px 0 40px;background:var(--paper);border-bottom:1px solid var(--line)}
+.page-head h1{font-size:30px}
+
+dl.spec{margin:16px 0 24px;border-top:1px solid var(--line)}
+dl.spec div{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+dl.spec dt{font-weight:700;font-size:14px}
+dl.spec dd{color:var(--sub);font-size:15px}
+.note{font-size:14px;color:var(--sub);border-left:2px solid var(--main);padding-left:16px;max-width:40em}
+.dots{margin:12px 0}
+.dots li{position:relative;padding-left:20px;color:var(--sub)}
+.dots li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:1px;background:var(--cta)}
+
+footer{background:var(--ink);color:#f3ece6;padding:48px 24px 32px}
+footer .inner{max-width:1120px;margin:0 auto}
+footer .f-logo{font-family:var(--latin);font-size:25px;letter-spacing:.2em;text-transform:uppercase}
+footer ul{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:24px 0}
+footer a{display:flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:44px;text-decoration:none;font-size:14px}
+footer a:hover{text-decoration:underline}
+footer :focus-visible{outline-color:#fff}
+footer small{font-size:12px;color:#cfc2b8}
+
+@media (min-width:768px){
+ .wrap{padding:0 48px}
+ section{padding:104px 0}
+ h2{font-size:31px}
+ .toggle{display:none}
+ nav,.js nav.open,html:not(.js) nav{display:block;position:static;border:0;background:none;flex-basis:auto;order:0}
+ nav ul{display:flex}
+ nav a{border:0;padding:0 12px;font-size:14px;min-height:64px;min-width:44px;justify-content:center}
+ nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--cta)}
+ .bar{padding:0 32px;gap:16px}
+ .nav-reserve{display:none}
+ .hero{padding:0;display:grid;grid-template-columns:5fr 7fr;align-items:center;background:var(--paper)}
+ .hero .photo{order:2;aspect-ratio:auto;height:640px}
+ .hero-text{padding:48px 40px 48px max(48px,calc((100vw - 1120px)/2 + 48px))}
+ .hero h1{font-size:44px}
+ .hero .btn,.closing .btn{width:auto}
+ .worry{grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+ .menu-row{grid-template-columns:7fr 5fr;gap:64px;align-items:center;margin-top:96px}
+ .menu-row:nth-of-type(even){grid-template-columns:5fr 7fr}
+ .menu-row:nth-of-type(even) .photo{order:2}
+ .menu-row .photo{aspect-ratio:4/3}
+ .reason li{grid-template-columns:5fr 7fr;gap:48px;align-items:baseline}
+ .steps.row{grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:40px}
+ .steps.row li{padding:56px 0 0}
+ .steps.row li::after{left:44px;right:-16px;top:18px;bottom:auto;width:auto;height:1px}
+ .split{grid-template-columns:5fr 7fr;gap:80px}
+ .narrow{max-width:800px}
+ .closing{text-align:center}
+ .closing .kicker{justify-content:center}
+ .page-head{padding:88px 0 64px}
+ .page-head h1{font-size:39px}
+ footer{padding:64px 48px 32px}
+ footer ul{display:flex;flex-wrap:wrap;gap:0 32px}
+ footer a{justify-content:center}
+}
+@media (min-width:768px) and (max-width:1023px){
+ nav a{padding:0 6px;font-size:12px}
+ .logo small{display:none}
+ .head-cta{display:none}
+ .nav-reserve{display:list-item}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.step{padding:40px 0;border-bottom:1px solid var(--line)}
+.step h2{font-size:20px;display:flex;gap:12px;align-items:baseline;margin-bottom:16px}
+.step h2 i{font-family:var(--latin);font-style:normal;color:var(--cta);font-size:25px}
+fieldset{border:0}
+.choices{display:grid;gap:8px}
+.choices label{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;background:var(--paper);border:1px solid var(--line);cursor:pointer}
+.choices label:has(input:checked){border-color:var(--cta);box-shadow:inset 4px 0 0 var(--cta)}
+input[type=radio]{width:20px;height:20px;accent-color:var(--cta);flex:none}
+.week-nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.week-nav button{min-height:44px;min-width:56px;padding:0 6px;white-space:nowrap;background:var(--paper);border:1px solid var(--line);font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.week-nav button:disabled{opacity:.4;cursor:default}
+.week-nav p{font-weight:700;font-size:14px;letter-spacing:0;text-align:center;white-space:nowrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0 -8px}
+.day{display:contents}
+.day>button{grid-row:1;min-height:68px;min-width:0;background:var(--paper);border:1px solid var(--line);font:inherit;font-size:11px;line-height:1.4;color:var(--ink);cursor:pointer;padding:4px 0}
+.day>button b{display:block;font-size:18px}
+.day>button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.slots{display:none;grid-row:2;grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:16px;align-content:start}
+.day.on .slots{display:grid}
+.slot{min-height:48px;background:var(--paper);border:1px solid var(--cta);color:var(--cta);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.slot[aria-pressed=true]{background:var(--cta);color:#fff}
+.slot:disabled{border:1px dashed var(--line);color:var(--sub);background:transparent;font-weight:500;text-decoration:line-through;cursor:default}
+.legend{font-size:13px;color:var(--sub);margin-top:16px}
+.picked{margin-top:16px;padding:16px;background:var(--tint);font-weight:700;font-size:15px}
+.field{margin-bottom:24px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+.field label span{font-weight:500;color:var(--cta);font-size:12px;margin-left:8px}
+.field input,.field textarea{width:100%;min-height:52px;padding:12px;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--main);border-radius:0}
+.agree{display:flex;gap:12px;align-items:center;min-height:48px;margin-bottom:24px;font-size:14px}
+.agree a{display:inline-block;padding:10px 0}
+.agree input{width:20px;height:20px;accent-color:var(--cta);flex:none}
+.error{color:var(--cta);font-weight:700;margin-bottom:16px}
+.error:empty{display:none}
+#form .btn{width:100%}
+#done{padding:48px 24px;background:var(--paper);border:1px solid var(--line);margin:40px 0}
+#done:focus{outline:none}
+[hidden]{display:none!important}
+@media (min-width:768px){
+ .choices{grid-template-columns:1fr}
+ .cal{gap:8px;margin:0;align-items:start}
+ .day{display:flex;flex-direction:column;gap:8px}
+ .day .slots,.day.on .slots{display:flex;flex-direction:column;padding:0}
+ .day>button{cursor:default}
+ .day>button[aria-pressed=true]{background:var(--paper);border-color:var(--line);color:var(--ink)}
+ #form .btn{width:auto;min-width:320px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<!-- HEADER_START -->
+<div class="trial">試用版｜屋号・文章・写真・日程は仮です</div>
+<header>
+<div class="bar">
+<a class="logo" href="index.html"><b>Sérelle</b><small>オンラインサロン（仮）</small></a>
+<nav id="gnav" aria-label="サイト内"><ul><li><a href="index.html">トップ</a></li><li><a href="menu.html">メニュー</a></li><li><a href="guide.html">はじめての方へ</a></li><li><a href="profile.html">プロフィール</a></li><li class="nav-reserve"><a href="reserve.html" aria-current="page">予約</a></li><li><a href="about.html">運営者情報</a></li></ul></nav>
+<a class="head-cta" href="reserve.html">予約する</a>
+<button class="toggle" type="button" aria-expanded="false" aria-controls="gnav">目次</button>
+</div>
+</header>
+<!-- HEADER_END -->
+<main id="main">
+<div class="page-head"><div class="wrap"><p class="kicker" lang="en">Reservation</p><h1>予約・お申し込み</h1><p class="lead">メニューと日時を選んで、お申し込みください。</p></div></div>
+<div class="wrap narrow" style="padding-bottom:64px">
+<noscript><p class="note" style="margin-top:32px">予約画面を使うには、ブラウザのJavaScriptを有効にしてください。</p></noscript>
+<form id="form" method="dialog" novalidate>
+<div class="step"><h2><i aria-hidden="true">1</i>メニューを選ぶ</h2>
+<fieldset><legend class="skip">メニュー</legend><div class="choices"><label><input type="radio" name="menu" value="shindan" data-label="美肌診断">美肌診断</label><label><input type="radio" name="menu" value="care" data-label="自宅でできる美肌ケアを学ぶ">自宅でできる美肌ケアを学ぶ</label><label><input type="radio" name="menu" value="makeup" data-label="オンラインメイクレッスン">オンラインメイクレッスン</label></div></fieldset></div>
+<div class="step"><h2><i aria-hidden="true">2</i>日時を選ぶ</h2>
+<p class="note" style="margin-bottom:24px">試用版の空き状況は仮のものです。本番では、担当者の予定と連動させる形を考えています。</p>
+<div class="week-nav"><button type="button" id="prev">前の週</button><p id="range" aria-live="polite"></p><button type="button" id="next">次の週</button></div>
+<div class="cal" id="cal"></div>
+<p class="legend">時間は日本時間です。<br>取り消し線の時間は選べません。</p>
+<p class="picked" id="picked" aria-live="polite">日時はまだ選ばれていません。</p></div>
+<div class="step"><h2><i aria-hidden="true">3</i>お客様の情報</h2>
+<div class="field"><label for="f-name">お名前<span>必須</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="f-mail">メールアドレス<span>必須</span></label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+<div class="field"><label for="f-note">相談したいこと</label><textarea id="f-note" name="note" rows="4"></textarea></div>
+<label class="agree"><input type="checkbox" id="agree"><span><a href="about.html#privacy">個人情報の取り扱い</a>に同意します</span></label>
+<p class="error" id="error" role="alert"></p>
+<button class="btn" type="submit">この内容で申し込む</button>
+<p class="legend">試用版のため、入力した内容は送信も保存もされません。</p></div>
+</form>
+<div id="done" tabindex="-1" hidden>
+<p class="kicker" lang="en">Thank you</p><h2><span class="ph">お申し込みを</span><span class="ph">受け付けました</span></h2>
+<dl class="spec"><div><dt>メニュー</dt><dd id="r-menu"></dd></div><div><dt>日時</dt><dd id="r-date"></dd></div><div><dt>お名前</dt><dd id="r-name"></dd></div></dl>
+<p class="note">これは完了画面の見本です。実際には送信されていません。支払い方法の案内は<span class="ph">【要確認】</span>です。</p>
+<p style="margin-top:32px"><a class="more" href="index.html">トップへ戻る</a></p>
+</div>
+</div>
+</main>
+<!-- FOOTER_START -->
+<footer><div class="inner">
+<p class="f-logo">Sérelle</p>
+<p><small>オンラインサロン セレル（仮の屋号）</small></p>
+<ul><li><a href="index.html">トップ</a></li><li><a href="menu.html">メニュー</a></li><li><a href="guide.html">はじめての方へ</a></li><li><a href="profile.html">プロフィール</a></li><li><a href="reserve.html">予約</a></li><li><a href="about.html">運営者情報</a></li></ul>
+<small>&copy; Sérelle（試用版）</small>
+</div></footer>
+<!-- FOOTER_END -->
+<script>
+(function(){var b=document.querySelector('.toggle'),n=document.getElementById('gnav');
+b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'閉じる':'目次';});})();
+
+(function(){
+var TIMES=['10:00','11:30','13:00','15:00','17:00','20:00'],W=['日','月','火','水','木','金','土'];
+var cal=document.getElementById('cal'),range=document.getElementById('range'),
+prev=document.getElementById('prev'),next=document.getElementById('next'),
+picked=document.getElementById('picked'),err=document.getElementById('error'),
+form=document.getElementById('form'),done=document.getElementById('done');
+var week=0,sel=null,active=0,base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()+1);
+function short(d){return (d.getMonth()+1)+'/'+d.getDate()+'（'+W[d.getDay()]+'）';}
+function dayAt(i){var d=new Date(base);d.setDate(d.getDate()+i);return d;}
+function md(d){return (d.getMonth()+1)+'月'+d.getDate()+'日（'+W[d.getDay()]+'）';}
+/* 仮の空き状況。実際の予定とはつながっていない */
+function isFree(n,t){return (n*7+t*3+n*t)%5<2 && n%6!==4;}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function render(){
+ cal.textContent='';
+ range.textContent=short(dayAt(week*7))+'〜'+short(dayAt(week*7+6));
+ prev.disabled=week===0;next.disabled=week===3;
+ for(var k=0;k<7;k++){(function(k){
+  var n=week*7+k,d=dayAt(n),box=el('div','day'+(k===active?' on':'')),head=el('button'),list=el('div','slots'),count=0;
+  for(var t=0;t<TIMES.length;t++){(function(t){
+   var free=isFree(n,t),id=n+'-'+t,b=el('button','slot',TIMES[t]);b.type='button';b.disabled=!free;
+   b.setAttribute('aria-label',md(d)+' '+TIMES[t]+(free?' 空きあり':' 空きなし'));
+   if(free){count++;b.setAttribute('aria-pressed',sel&&sel.id===id);
+    b.addEventListener('click',function(){sel={id:id,text:md(d)+' '+TIMES[t]};err.textContent='';
+     cal.querySelectorAll('.slot[aria-pressed]').forEach(function(x){x.setAttribute('aria-pressed','false');});
+     b.setAttribute('aria-pressed','true');picked.textContent='選んだ日時：'+sel.text;});}
+   list.appendChild(b);
+  })(t);}
+  head.type='button';head.setAttribute('aria-pressed',k===active);
+  head.setAttribute('aria-label',md(d)+(count?' 空き'+count+'件':' 空きなし'));
+  head.appendChild(document.createTextNode(W[d.getDay()]));head.appendChild(el('b','',d.getDate()));
+  head.appendChild(document.createTextNode(count?'○':'×'));
+  head.addEventListener('click',function(){active=k;cal.querySelectorAll('.day').forEach(function(x,i){
+   x.classList.toggle('on',i===k);x.firstChild.setAttribute('aria-pressed',i===k);});});
+  box.appendChild(head);box.appendChild(list);cal.appendChild(box);
+ })(k);}
+}
+prev.addEventListener('click',function(){week--;active=0;render();});
+next.addEventListener('click',function(){week++;active=0;render();});
+var q=new URLSearchParams(location.search).get('menu');
+document.querySelectorAll('input[name=menu]').forEach(function(r){if(r.value===q)r.checked=true;});
+form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var m=form.querySelector('input[name=menu]:checked'),name=form.elements.namedItem('name'),mail=form.elements.namedItem('email');
+ var msg='',target=null;
+ if(!m){msg='メニューを選んでください。';target=form.querySelector('input[name=menu]');}
+ else if(!sel){msg='ご希望の日時を選んでください。';target=cal.querySelector('button');}
+ else if(!name.value.trim()){msg='お名前を入力してください。';target=name;}
+ else if(!mail.value.trim()||!mail.checkValidity()){msg='メールアドレスを正しい形で入力してください。';target=mail;}
+ else if(!document.getElementById('agree').checked){msg='個人情報の取り扱いへの同意にチェックを入れてください。';target=document.getElementById('agree');}
+ if(msg){err.textContent=msg;target.focus();target.scrollIntoView({block:'center'});return;}
+ document.getElementById('r-menu').textContent=m.dataset.label;
+ document.getElementById('r-date').textContent=sel.text;
+ document.getElementById('r-name').textContent=name.value.trim()+' 様';
+ form.hidden=true;done.hidden=false;done.focus();done.scrollIntoView({block:'start'});
+});
+render();
+})();
+</script>
+</body>
+</html>
